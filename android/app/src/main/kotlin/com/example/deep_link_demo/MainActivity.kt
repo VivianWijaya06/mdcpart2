@@ -1,4 +1,4 @@
-package com.example.deep_link_demo
+package com.example.mdc_part2
 
 import io.flutter.embedding.android.FlutterActivity
 

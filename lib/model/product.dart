@@ -42,6 +42,8 @@ class Product {
     return "Rp ${formatter.format(price)}";
   }
 
+  String? get assetPackage => null;
+
   @override
   String toString() => "$name (id=$id)";
 }

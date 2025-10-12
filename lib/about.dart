@@ -25,17 +25,17 @@ class AboutScreen extends StatelessWidget {
             ),
             SizedBox(height: 8),
             Text(
-              'Teman setia untuk segala kebutuhan makan Anda',
+              'Your ultimate cooking companion',
               style: TextStyle(fontSize: 16, color: Colors.grey),
             ),
             SizedBox(height: 16),
             Text(
-              'Memberikan segala informasi tentang kuliner di Indonesia'
-              'CookPedia akan setia menemani anda di kala lapar maupun di kala kenyang',
+              'Discover amazing recipes and cooking tips from around the world. '
+              'CookPedia brings you the best culinary experiences right to your kitchen.',
             ),
             SizedBox(height: 16),
             Text(
-              'Version: 1.2.3',
+              'Version: 1.0.0',
               style: TextStyle(fontStyle: FontStyle.italic),
             ),
           ],

@@ -30,7 +30,7 @@ class _CartScreenState extends State<CartScreen> {
       cartItems.removeWhere((product) => product.id == productId);
     });
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Barang dihapus dari keranjang')),
+      const SnackBar(content: Text('Item removed from cart')),
     );
   }
 
@@ -48,7 +48,7 @@ class _CartScreenState extends State<CartScreen> {
                   Icon(Icons.shopping_cart_outlined,
                       size: 64, color: Colors.grey),
                   SizedBox(height: 16),
-                  Text('Keranjang anda kosong'),
+                  Text('Your cart is empty'),
                 ],
               ),
             )
@@ -102,10 +102,10 @@ class _CartScreenState extends State<CartScreen> {
                       onPressed: () {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
-                              content: Text('Melanjutkan ke pembayaran')),
+                              content: Text('Proceeding to checkout')),
                         );
                       },
-                      child: const Text('Bayar'),
+                      child: const Text('Checkout'),
                     ),
                   ),
               ],

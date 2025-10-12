@@ -18,10 +18,17 @@ class ShrineApp extends StatefulWidget {
 }
 
 class _ShrineAppState extends State<ShrineApp> {
+  int _currentIndex = 0;
   late final AppLinks _appLinks;
   StreamSubscription<Uri>? _linkSubscription;
 
   final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
+  void _onItemTapped(int index) {
+    setState(() {
+      _currentIndex = index;
+    });
+  }
 
   @override
   void initState() {
@@ -31,7 +38,6 @@ class _ShrineAppState extends State<ShrineApp> {
 
   Future<void> _initDeepLinks() async {
     _appLinks = AppLinks();
-
     _linkSubscription = _appLinks.uriLinkStream.listen((Uri? uri) {
       if (uri != null) {
         print('Deep link received: $uri');
@@ -91,12 +97,43 @@ class _ShrineAppState extends State<ShrineApp> {
       initialRoute: '/login',
       routes: {
         '/login': (BuildContext context) => const LoginPage(),
-        '/': (BuildContext context) => const HomePage(),
+        '/': (BuildContext context) => _buildHomeWithNavigation(),
         '/cart': (BuildContext context) => const CartScreen(),
         '/about': (BuildContext context) => const AboutScreen(),
         '/product': (BuildContext context) => const ProductDetailScreen(),
       },
       theme: _kShrineTheme,
+    );
+  }
+
+  Widget _buildHomeWithNavigation() {
+    return Scaffold(
+      body: IndexedStack(
+        index: _currentIndex,
+        children: const [
+          HomePage(),
+          CartScreen(),
+          AboutScreen(),
+        ],
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _currentIndex,
+        onTap: _onItemTapped,
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.shopping_cart),
+            label: 'Cart',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.info),
+            label: 'About',
+          ),
+        ],
+      ),
     );
   }
 }
