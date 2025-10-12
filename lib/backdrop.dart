@@ -225,17 +225,22 @@ class _BackdropState extends State<Backdrop>
         backTitle: widget.backTitle,
       ),
       actions: <Widget>[
-        // TOMBOL SEARCH - KEMBALI KE FUNGSI SEMULA
         IconButton(
-          icon: const Icon(Icons.search),
+          icon: const Icon(
+            Icons.search,
+            semanticLabel: 'search',
+          ),
           onPressed: () {
-            Navigator.pushNamed(context, '/'); // Ganti ke named route
+            print('Search button');
           },
         ),
         IconButton(
-          icon: const Icon(Icons.tune),
+          icon: const Icon(
+            Icons.tune,
+            semanticLabel: 'filter',
+          ),
           onPressed: () {
-            Navigator.pushNamed(context, '/'); // Ganti ke named route
+            print('Filter button');
           },
         ),
       ],

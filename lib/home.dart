@@ -1,30 +1,50 @@
-// Copyright 2018-present the Flutter authors. All Rights Reserved.
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-// http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+
 import 'model/product.dart';
 import 'model/products_repository.dart';
 import 'supplemental/asymmetric_view.dart';
+import 'category_menu_page.dart';
+import 'backdrop.dart';
 
-class HomePage extends StatelessWidget {
-  final Category category;
-  const HomePage({this.category = Category.All, Key? key}) : super(key: key);
+class HomePage extends StatefulWidget {
+  const HomePage({Key? key}) : super(key: key);
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  Category _currentCategory = Category.All;
+
+  void _onCategoryTap(Category category) {
+    setState(() {
+      _currentCategory = category;
+    });
+  }
+
+  void _onProductTap(Product product) {
+    Navigator.pushNamed(
+      context,
+      '/product',
+      arguments: product.id,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    return AsymmetricView(
-      products: ProductsRepository.loadProducts(category),
+    return Backdrop(
+      currentCategory: _currentCategory,
+      frontLayer: AsymmetricView(
+        products: ProductsRepository.loadProducts(_currentCategory),
+        onProductTap: _onProductTap,
+      ),
+      backLayer: CategoryMenuPage(
+        currentCategory: _currentCategory,
+        onCategoryTap: _onCategoryTap,
+      ),
+      frontTitle: const Text('COOKPEDIA'),
+      backTitle: const Text('MENU'),
     );
   }
 }
