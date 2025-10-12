@@ -9,8 +9,11 @@ Tantangan utama yang saya hadapi selama pengerjaan tugas ini yaitu munculnya mas
 Untuk mengatasi hal tersebut, saya berencana membuat sebuah project Flutter baru yang sudah menggunakan Gradle dan Android embedding versi terbaru. Setelah itu, saya memindahkan semua file penting dari folder projek lama ke folder projek baru, seperti folder lib, file pubspec.yaml, serta resource lain yang dibutuhkan. Sehingga dengan cara ini, aplikasi saya bisa berjalan normal tanpa perlu menyesuaikan konfigurasi lama yang sudah deprecated.
 
 Selain tantangan dalam masalah Gradle, saya juga menghadapi beberapa tantangan lain seperti mengatur state navigasi saat menggunakan deep link. Ketika aplikasi dibuka lewat deep link, terkadang state navigasi belum siap sehingga link tidak langsung terbaca. Solusinya, saya menggunakan dua pendekatan:
+
 •	getInitialLink() untuk menangani deep link ketika aplikasi baru pertama kali dibuka.
+
 •	uriLinkStream untuk menangani deep link ketika aplikasi sudah berjalan.
+
 Saya juga menambahkan sedikit delay agar navigasi berjalan setelah widget selesai diinisialisasi.
 
 Saya juga menambahkan penanganan untuk tautan tidak valid atau ID produk yang salah dengan menggunakan try-catch dan tampilan pesan error, supaya pengguna bisa kembali ke halaman utama dengan aman.
@@ -22,12 +25,17 @@ Dari sisi visibilitas, deep linking membantu aplikasi agar lebih mudah ditemukan
 Jika aplikasi ini nantinya akan dipublikasikan, saya berencana menambahkan fitur “Produk Favorit” dengan tampilan yang sederhana namun bermanfaat. Fitur ini bertujuan agar pengguna bisa menyimpan produk yang mereka sukai atau sering dipesan, sehingga lebih mudah diakses kembali tanpa perlu mencarinya secara manual.
 
 Alasan saya ingin menambahkan fitur ini adalah:
+
 a. Pengguna bisa menandai (bookmark) makanan atau produk yang sering mereka pesan.
+
 b. Pengguna dapat mengakses produk favorit dengan cepat, tanpa harus mencari satu per satu di halaman utama.
 
 Rencana pengembangannya sebagai berikut:
+
 a. Menambahkan ikon hati (favorite button) di setiap product card. Jika tombol tersebut ditekan, produk akan otomatis tersimpan ke dalam daftar produk favorit.
+
 b. Menambahkan halaman “Favorit” di bagian bottom navigation, agar pengguna bisa melihat semua produk yang telah mereka simpan.
+
 c. Memberikan opsi bagi pengguna untuk menghapus produk dari daftar favorit jika mereka sudah tidak tertarik lagi.
 
 Dengan adanya fitur ini, pengalaman pengguna akan menjadi lebih personal dan efisien. Pengguna dapat mengelola produk yang mereka sukai dengan mudah, sehingga membuat aplikasi terasa lebih menarik dan nyaman digunakan sehari-hari.
